@@ -21,6 +21,18 @@ Install the CLI instantly with curl:
 curl -sSL https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh | sh
 ```
 
+Update an existing installation to the latest release:
+
+```bash
+readme-gen --update
+```
+
+Remove the CLI automatically:
+
+```bash
+readme-gen --uninstall
+```
+
 Alternatively, you can clone the repository:
 
 ```bash

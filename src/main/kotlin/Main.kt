@@ -1,6 +1,19 @@
 import java.io.File
 
-fun main() {
+fun main(args: Array<String>) {
+    when (commandFor(args)) {
+        Command.UPDATE -> updateInstallation()
+        Command.UNINSTALL -> uninstallInstallation()
+        Command.HELP -> printUsage()
+        Command.UNKNOWN -> {
+            println("Unknown command: ${args.first()}")
+            printUsage()
+        }
+        Command.GENERATE -> generateReadme()
+    }
+}
+
+private fun generateReadme() {
     val projectName = SmartInput.prompt("> Enter Project Name: ", getName())
     val description = SmartInput.prompt("> Enter Description: ", "A fast markdown layout generator.")
     val author      = SmartInput.prompt("> Enter Author Name: ", getAuthor())
