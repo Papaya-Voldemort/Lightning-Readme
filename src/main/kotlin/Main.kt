@@ -14,9 +14,9 @@ fun main() {
     println("License:     $license")
     println("Languages:   $languages")
 
-    val confirm = SmartInput.prompt("> Does that look right? (Y/s)", "Yes")
-    if (confirm != "Yes") {
-        println("Restart CLI to enter new project info")
+    val confirm = SmartInput.prompt("> Does that look right? (Y/n)", "Y")
+    if (confirm.trim().lowercase() !in listOf("y", "yes", "")) {
+        println("Cancelled. Restart CLI to enter new project info.")
         return
     }
 
@@ -51,12 +51,18 @@ fun main() {
     println("README PREVIEW:\n")
     println(README_LAYOUT)
     println("\n")
-    val confirmWrite = SmartInput.prompt("> Would you like to write this to README.md? (Y/s)", "Yes")
-    if (confirmWrite != "Yes") {
-        println("Restart CLI to enter new project info")
+
+    val file = File("README.md")
+    if (file.exists()) {
+        println("WARNING: A README.md already exists in this directory and will be overwritten.")
+    }
+
+    val confirmWrite = SmartInput.prompt("> Would you like to write this to README.md? (Y/n)", "Y")
+    if (confirmWrite.trim().lowercase() !in listOf("y", "yes", "")) {
+        println("File write cancelled.")
         return
     }
 
-    val file = File("README.md")
     file.writeText(README_LAYOUT)
+    println("🎉 README.md successfully created!")
 }

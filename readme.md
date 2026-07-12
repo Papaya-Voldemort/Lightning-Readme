@@ -3,7 +3,7 @@
 
 A fast markdown layout generator.
 
-## Project Metadata
+## Project Info
 
 * **Author:** Eli Nelson
 * **License:** None
@@ -14,6 +14,14 @@ A fast markdown layout generator.
 A quick guide to get your local copy up and running.
 
 ### Installation
+
+Install the CLI instantly with curl:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh | sh
+```
+
+Alternatively, you can clone the repository:
 
 ```bash
 git clone https://github.com/Papaya-Voldemort/Lightning-Readme.git
