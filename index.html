@@ -3,107 +3,553 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lightning-Readme CLI | Installation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Lightning-Readme is a focused CLI that turns project details into a clean README in seconds.">
+    <meta name="theme-color" content="#f4f1e8">
+    <title>Lightning-Readme — A README before your ideas go cold</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; }
-        .mono { font-family: 'Fira Code', monospace; }
-        .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .gradient-text { background: linear-gradient(135deg, #60a5fa 0%, #34d399 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        :root {
+            --paper: #f4f1e8;
+            --ink: #17201d;
+            --ink-soft: #59625d;
+            --night: #17201d;
+            --night-soft: #25302c;
+            --lime: #d9ff43;
+            --lime-soft: #ecff9b;
+            --orange: #ff7043;
+            --blue: #83c5ff;
+            --line: rgba(23, 32, 29, 0.16);
+            --white-line: rgba(255, 255, 255, 0.14);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: radial-gradient(circle at 10% 5%, rgba(217, 255, 67, 0.32), transparent 26rem), var(--paper);
+            font-family: "Manrope", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            content: "";
+            opacity: 0.42;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+        }
+
+        a { color: inherit; }
+        button { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, p { margin-top: 0; }
+        :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .material-symbols-rounded {
+            font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+            line-height: 1;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+            border-radius: 0.65rem;
+            color: white;
+            background: var(--night);
+            transform: translateY(-160%);
+            transition: transform 180ms ease;
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+        .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90px;
+            gap: 2rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.72rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 2.4rem;
+            height: 2.4rem;
+            place-items: center;
+            border: 1px solid var(--ink);
+            border-radius: 0.75rem;
+            color: var(--night);
+            background: var(--lime);
+            box-shadow: 3px 3px 0 var(--ink);
+            transform: rotate(-3deg);
+        }
+
+        .nav-links { display: flex; align-items: center; padding: 0.3rem; border: 1px solid var(--line); border-radius: 0.95rem; gap: 0.2rem; background: rgba(255, 255, 255, 0.38); box-shadow: 0 8px 22px rgba(23, 32, 29, 0.05); }
+        .nav-links a { font-size: 0.82rem; font-weight: 800; text-decoration: none; }
+        .nav-links a:not(.nav-cta) { padding: 0.58rem 0.78rem; border-radius: 0.65rem; color: var(--ink-soft); transition: color 180ms ease, background 180ms ease, transform 180ms ease; }
+        .nav-links a:not(.nav-cta):hover, .nav-links a:not(.nav-cta):focus-visible { color: var(--ink); background: var(--lime); transform: translateY(-1px); }
+
+        .nav-cta, .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0.75rem 1.15rem;
+            border: 1px solid var(--ink);
+            border-radius: 0.75rem;
+            gap: 0.55rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .nav-cta { min-height: 38px; padding: 0.5rem 0.75rem; color: var(--paper); background: var(--night); box-shadow: 2px 2px 0 var(--ink); }
+        .button-primary { background: var(--lime); box-shadow: 5px 5px 0 var(--ink); }
+        .button-secondary { background: rgba(255, 255, 255, 0.45); }
+        .button:hover, .nav-cta:hover { transform: translate(-2px, -2px); }
+        .button-primary:hover { box-shadow: 7px 7px 0 var(--ink); }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 0.93fr) minmax(440px, 1.07fr);
+            align-items: center;
+            min-height: calc(100vh - 90px);
+            padding: 4rem 0 7rem;
+            gap: clamp(3rem, 7vw, 7rem);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 0 1.3rem;
+            gap: 0.5rem;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before { width: 2rem; height: 2px; content: ""; background: currentColor; }
+
+        h1 {
+            max-width: 720px;
+            margin-bottom: 1.6rem;
+            font-size: clamp(3.5rem, 7.5vw, 7rem);
+            line-height: 0.89;
+            letter-spacing: -0.075em;
+        }
+
+        .highlight { position: relative; display: inline-block; z-index: 0; }
+        .highlight::after {
+            position: absolute;
+            right: -0.04em;
+            bottom: 0.02em;
+            left: -0.04em;
+            z-index: -1;
+            height: 0.26em;
+            border-radius: 99px;
+            content: "";
+            background: var(--lime);
+            transform: rotate(-1.5deg);
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+            max-width: 610px;
+            margin-bottom: 2rem;
+            color: var(--ink-soft);
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            line-height: 1.75;
+        }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+        .micro-proof { display: flex; flex-wrap: wrap; margin-top: 1.7rem; gap: 1.2rem; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; }
+        .micro-proof span { display: inline-flex; align-items: center; gap: 0.4rem; }
+        .micro-proof .material-symbols-rounded { color: var(--ink); font-size: 1.1rem; }
+
+        .terminal-wrap { position: relative; padding: 1.1rem 0 0 1.1rem; }
+        .terminal-wrap::before {
+            position: absolute;
+            inset: 0.05rem 1.05rem 1.05rem 0;
+            border: 1px solid var(--ink);
+            border-radius: 1.25rem;
+            content: "";
+            background: var(--orange);
+            transform: rotate(-2deg);
+        }
+
+        .terminal {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #070b09;
+            border-radius: 1.25rem;
+            color: #ecf2ed;
+            background: var(--night);
+            box-shadow: 0 28px 70px rgba(23, 32, 29, 0.15), 9px 9px 0 rgba(23, 32, 29, 0.96);
+        }
+
+        .terminal-bar { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 1rem; border-bottom: 1px solid var(--white-line); background: rgba(255, 255, 255, 0.035); }
+        .terminal-dots { display: flex; gap: 0.42rem; }
+        .terminal-dot { width: 0.63rem; height: 0.63rem; border-radius: 50%; background: #59635e; }
+        .terminal-dot:first-child { background: var(--orange); }
+        .terminal-dot:nth-child(2) { background: #ffc857; }
+        .terminal-dot:last-child { background: var(--lime); }
+        .terminal-title { color: #8d9993; font: 500 0.68rem "DM Mono", monospace; }
+        .terminal-body { min-height: 462px; padding: clamp(1.3rem, 3vw, 2rem); font: 400 clamp(0.72rem, 1.2vw, 0.86rem)/1.8 "DM Mono", monospace; }
+        .terminal-line { margin: 0 0 0.35rem; white-space: pre-wrap; }
+        .prompt { color: var(--lime); }
+        .terminal-answer { color: var(--blue); }
+        .terminal-muted { color: #839088; }
+        .terminal-divider { height: 1px; margin: 1.2rem 0; border: 0; background: var(--white-line); }
+        .terminal-preview { margin: 1.2rem 0; padding: 1rem 1.1rem; border: 1px solid rgba(217, 255, 67, 0.28); border-radius: 0.75rem; color: #b8c2bc; background: rgba(217, 255, 67, 0.06); }
+        .terminal-preview strong { color: white; font-size: 1rem; }
+        .terminal-success { display: flex; align-items: center; margin: 1.25rem 0 0; gap: 0.55rem; color: var(--lime); font-weight: 500; }
+        .terminal-success .material-symbols-rounded { font-size: 1.15rem; }
+
+        .section { padding: clamp(5.5rem, 9vw, 8.5rem) 0; }
+        .section-dark { position: relative; overflow: hidden; color: #f3f5ef; background: var(--night); }
+        .section-dark::after {
+            position: absolute;
+            top: -11rem;
+            right: -7rem;
+            width: 28rem;
+            height: 28rem;
+            border: 1px solid rgba(217, 255, 67, 0.25);
+            border-radius: 42% 58% 63% 37%;
+            content: "";
+            box-shadow: inset 0 0 0 4rem rgba(217, 255, 67, 0.025);
+            transform: rotate(18deg);
+        }
+
+        .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.56fr); align-items: end; margin-bottom: 4rem; gap: 3rem; }
+        .section-heading h2, .features-intro h2 { max-width: 760px; margin-bottom: 0; font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -0.065em; }
+        .section-heading p { margin-bottom: 0.35rem; color: #9eaaa3; line-height: 1.75; }
+        .section-heading .eyebrow { color: #f3f5ef; }
+
+        .workflow { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--white-line); }
+        .step { min-height: 300px; padding: 2.25rem; border-right: 1px solid var(--white-line); }
+        .step:last-child { border-right: 0; }
+        .step-number { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5rem; color: var(--lime); font: 500 0.76rem "DM Mono", monospace; }
+        .step-icon { display: grid; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid rgba(217, 255, 67, 0.35); border-radius: 50%; background: rgba(217, 255, 67, 0.06); }
+        .step h3 { margin-bottom: 0.8rem; font-size: 1.35rem; letter-spacing: -0.03em; }
+        .step p { max-width: 300px; margin-bottom: 0; color: #9eaaa3; font-size: 0.9rem; line-height: 1.75; }
+
+        .features-intro { margin-bottom: 3.4rem; }
+        .features-intro .eyebrow { margin-bottom: 0.8rem; }
+        .feature-grid { display: grid; grid-template-columns: 1.15fr 0.85fr 0.85fr; gap: 1rem; }
+        .feature-card { position: relative; overflow: hidden; min-height: 310px; padding: clamp(1.5rem, 3vw, 2.2rem); border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(255, 255, 255, 0.38); transition: transform 220ms ease, box-shadow 220ms ease; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(23, 32, 29, 0.09); }
+        .feature-card:first-child { color: var(--paper); background: var(--night-soft); }
+        .feature-card:nth-child(2) { background: var(--lime-soft); }
+        .feature-icon { display: grid; width: 3rem; height: 3rem; margin-bottom: 5.5rem; place-items: center; border: 1px solid currentColor; border-radius: 0.85rem; }
+        .feature-card h3 { margin-bottom: 0.65rem; font-size: 1.35rem; letter-spacing: -0.035em; }
+        .feature-card p { max-width: 360px; margin-bottom: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.75; }
+        .feature-card:first-child p { color: #aab5ae; }
+
+        .install-card { position: relative; overflow: hidden; padding: clamp(2rem, 7vw, 5rem); border: 1px solid var(--ink); border-radius: 1.6rem; color: var(--paper); background: var(--night); box-shadow: 10px 10px 0 var(--orange); }
+        .install-card::after { position: absolute; top: -6rem; right: -4rem; width: 17rem; height: 17rem; border-radius: 50%; content: ""; background: var(--lime); opacity: 0.1; }
+        .install-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 0.75fr 1.25fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+        .install-copy h2 { margin-bottom: 1rem; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 0.98; letter-spacing: -0.065em; }
+        .install-copy p { margin-bottom: 0; color: #aab5ae; line-height: 1.7; }
+        .install-copy code { color: var(--lime); font-family: "DM Mono", monospace; }
+        .command-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; color: #9eaaa3; font: 500 0.7rem "DM Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+        .command-box { display: flex; align-items: center; min-width: 0; padding: 0.65rem 0.7rem 0.65rem 1.15rem; border: 1px solid rgba(217, 255, 67, 0.28); border-radius: 0.9rem; gap: 1rem; background: #0e1512; }
+        .command-box code { min-width: 0; flex: 1; overflow-wrap: anywhere; color: var(--lime); font: 400 0.75rem/1.6 "DM Mono", monospace; }
+        .copy-button { display: inline-flex; align-items: center; justify-content: center; min-width: 110px; min-height: 48px; padding: 0 1rem; border: 0; border-radius: 0.65rem; gap: 0.45rem; color: var(--night); background: var(--lime); cursor: pointer; font-size: 0.78rem; font-weight: 800; transition: background 160ms ease, transform 160ms ease; }
+        .copy-button:hover { background: white; transform: translateY(-2px); }
+        .copy-button.is-copied { background: var(--blue); }
+        .copy-button.is-error { background: var(--orange); }
+        .copy-button .material-symbols-rounded { font-size: 1.1rem; }
+        .install-meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1rem; gap: 0.75rem 1.25rem; color: #8e9a93; font-size: 0.75rem; font-weight: 600; }
+        .install-meta span, .install-meta a { display: inline-flex; align-items: center; gap: 0.4rem; }
+        .install-meta a { color: #c6d1ca; text-underline-offset: 3px; }
+        .install-meta .material-symbols-rounded { font-size: 1rem; }
+
+        .site-footer { position: relative; overflow: hidden; margin-top: clamp(2rem, 5vw, 5rem); padding: 0; color: #f3f5ef; background: var(--night); }
+        .site-footer::before { position: absolute; top: -8rem; right: 7%; width: 19rem; height: 19rem; border: 1px solid rgba(217, 255, 67, 0.3); border-radius: 46% 54% 63% 37%; content: ""; box-shadow: inset 0 0 0 3rem rgba(217, 255, 67, 0.035); transform: rotate(-16deg); }
+        .footer-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(240px, 1fr) auto; align-items: end; padding: clamp(3rem, 7vw, 5rem) 0 2rem; border-bottom: 1px solid var(--white-line); gap: 2rem 5rem; }
+        .footer-brand .brand { color: #f3f5ef; }
+        .footer-brand .brand-mark { border-color: var(--lime); box-shadow: 3px 3px 0 var(--lime); }
+        .footer-note { max-width: 340px; margin: 1rem 0 0; color: #9eaaa3; font-size: 0.8rem; line-height: 1.65; }
+        .footer-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+        .footer-nav a { display: inline-flex; align-items: center; padding: 0.65rem 0.8rem; border: 1px solid var(--white-line); border-radius: 0.65rem; gap: 0.4rem; color: #c6d1ca; font-size: 0.76rem; font-weight: 800; text-decoration: none; transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+        .footer-nav a:hover, .footer-nav a:focus-visible { border-color: var(--lime); color: var(--night); background: var(--lime); transform: translateY(-2px); }
+        .footer-nav .material-symbols-rounded { font-size: 1rem; }
+        .footer-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 1.15rem 0 1.4rem; gap: 1rem; color: #8e9a93; font-size: 0.72rem; font-weight: 700; }
+        .repo-link { display: inline-flex; align-items: center; gap: 0.45rem; color: #dbe5dd; font-size: 0.76rem; font-weight: 800; text-decoration: none; }
+        .repo-link:hover { color: var(--lime); }
+
+        @media (max-width: 960px) {
+            .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 0; }
+            .hero-copy { max-width: 760px; }
+            .terminal-wrap { width: min(680px, 100%); margin-inline: auto; }
+            .section-heading, .install-layout { grid-template-columns: 1fr; }
+            .section-heading p { max-width: 600px; }
+            .feature-grid { grid-template-columns: repeat(2, 1fr); }
+            .feature-card:first-child { grid-column: 1 / -1; }
+            .feature-icon { margin-bottom: 3.5rem; }
+        }
+
+        @media (max-width: 700px) {
+            .shell { width: min(100% - 28px, 1180px); }
+            .site-header { min-height: 74px; }
+            .nav-links a:not(.nav-cta) { display: none; }
+            .nav-cta span:not(.material-symbols-rounded) { display: none; }
+            h1 { font-size: clamp(3.25rem, 16vw, 5rem); }
+            .hero { padding: 4rem 0 5rem; gap: 4.2rem; }
+            .hero-actions { display: grid; }
+            .terminal-wrap { padding: 0.65rem 0 0 0.65rem; }
+            .terminal-wrap::before { inset: 0 0.55rem 0.55rem 0; }
+            .terminal-body { min-height: 0; padding: 1.2rem; font-size: 0.66rem; }
+            .section-heading { margin-bottom: 2.5rem; gap: 1.5rem; }
+            .workflow, .feature-grid { grid-template-columns: 1fr; }
+            .step { min-height: auto; padding: 2rem 0; border-right: 0; border-bottom: 1px solid var(--white-line); }
+            .step:last-child { border-bottom: 0; }
+            .step-number, .feature-icon { margin-bottom: 2.5rem; }
+            .feature-card:first-child { grid-column: auto; }
+            .feature-card { min-height: 270px; }
+            .command-box { align-items: stretch; flex-direction: column; padding: 1rem; }
+            .copy-button { width: 100%; }
+            .footer-inner { grid-template-columns: 1fr; align-items: start; }
+            .footer-nav { justify-content: flex-start; }
+            .footer-bottom { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
-<body class="flex flex-col items-center justify-center min-h-screen p-6 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(17,24,39,1)_0%,rgba(2,6,23,1)_100%)] -z-10"></div>
-    
-    <header class="text-center mb-12 animate-fade-in">
-        <h1 class="text-6xl font-extrabold mb-4 tracking-tight">
-            <span class="gradient-text">Lightning-Readme</span>
-        </h1>
-        <p class="text-xl text-slate-400 font-medium">Generate beautiful READMEs in seconds, not minutes.</p>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header shell">
+        <a class="brand" href="#top" aria-label="Lightning-Readme home">
+            <span class="brand-mark" aria-hidden="true"><span class="material-symbols-rounded">bolt</span></span>
+            Lightning-Readme
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#workflow">How it works</a>
+            <a href="#features">Features</a>
+            <a class="nav-cta" href="https://github.com/Papaya-Voldemort/Lightning-Readme">
+                <span class="material-symbols-rounded" aria-hidden="true">code</span>
+                <span>View source</span>
+            </a>
+        </nav>
     </header>
 
-    <main class="w-full max-w-3xl space-y-12">
-        <section class="glass rounded-2xl p-8 shadow-2xl transition-all hover:scale-[1.01]">
-            <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                Install with CURL
-            </h2>
-            <div class="relative group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                <div class="relative bg-slate-900 rounded-lg p-5 flex items-center justify-between gap-4 border border-slate-700">
-                    <code id="install-command" class="mono text-emerald-400 text-sm md:text-base break-all">
-                        curl -fsSL https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh | sh
-                    </code>
-                    <button onclick="copyCommand()" id="copy-btn" class="flex-shrink-0 bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-md text-sm font-semibold transition-all border border-slate-600 active:scale-95">
-                        Copy
-                    </button>
+    <main id="main-content">
+        <section class="hero shell" id="top">
+            <div class="hero-copy">
+                <p class="eyebrow">The tiny CLI for better project docs</p>
+                <h1>A README before your ideas <span class="highlight">go cold.</span></h1>
+                <p>Lightning-Readme reads the useful bits from your project, asks only what it needs, and turns the answers into a clean Markdown starting point.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#install">Install the CLI <span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span></a>
+                    <a class="button button-secondary" href="#workflow">See how it works <span class="material-symbols-rounded" aria-hidden="true">east</span></a>
+                </div>
+                <div class="micro-proof" aria-label="Key details">
+                    <span><span class="material-symbols-rounded" aria-hidden="true">terminal</span> One guided command</span>
+                    <span><span class="material-symbols-rounded" aria-hidden="true">visibility</span> Preview before write</span>
+                    <span><span class="material-symbols-rounded" aria-hidden="true">code_blocks</span> Kotlin powered</span>
                 </div>
             </div>
-            <p class="mt-4 text-sm text-slate-500 text-center">
-                Supports Linux, macOS, and Windows (Git Bash/WSL).
-            </p>
-            <p class="text-center text-sm">
-                <a
-                    href="https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh"
-                    class="text-blue-400 hover:text-blue-300 underline"
-                >
-                    View the installation script
-                </a>
-            </p>
+
+            <div class="terminal-wrap" aria-label="Lightning-Readme terminal example">
+                <div class="terminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots" aria-hidden="true"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span></div>
+                        <span class="terminal-title">~/projects/pixel-sorter</span>
+                        <span class="material-symbols-rounded terminal-muted" aria-hidden="true">terminal</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="terminal-line"><span class="prompt">$</span> readme-gen</p>
+                        <p class="terminal-line"><span class="prompt">›</span> Enter Project Name: <span class="terminal-answer">pixel-sorter</span></p>
+                        <p class="terminal-line"><span class="prompt">›</span> Enter Description: <span class="terminal-answer">A tiny image sorting tool.</span></p>
+                        <p class="terminal-line"><span class="prompt">›</span> Enter Author Name: <span class="terminal-answer">Eli Nelson</span></p>
+                        <p class="terminal-line"><span class="prompt">›</span> Enter License: <span class="terminal-answer">MIT</span></p>
+                        <hr class="terminal-divider">
+                        <p class="terminal-line terminal-muted">README PREVIEW</p>
+                        <div class="terminal-preview"><strong># pixel-sorter</strong><br><span>[ Kotlin ] [ Java ]</span><br><br>A tiny image sorting tool.<br><br><span>## Project Info</span></div>
+                        <p class="terminal-line"><span class="prompt">›</span> Write this to README.md? <span class="terminal-answer">Y</span></p>
+                        <p class="terminal-success"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span> README.md successfully created</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="glass p-6 rounded-xl space-y-3">
-                <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        <section class="section section-dark" id="workflow">
+            <div class="shell">
+                <div class="section-heading">
+                    <div><p class="eyebrow">A sensible little workflow</p><h2>From blank file to useful first draft.</h2></div>
+                    <p>No sprawling setup. No template archaeology. Just the details every good project page needs to get started.</p>
                 </div>
-                <h3 class="font-bold">Ultra Fast</h3>
-                <p class="text-sm text-slate-400 leading-relaxed">Native binaries compiled with GraalVM for instant startup.</p>
+                <div class="workflow">
+                    <article class="step">
+                        <div class="step-number"><span>01 / DETECT</span><span class="step-icon"><span class="material-symbols-rounded" aria-hidden="true">manage_search</span></span></div>
+                        <h3>Read the project</h3>
+                        <p>The CLI uses your Git remote, configured author, license, and project files to suggest smart defaults.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number"><span>02 / REVIEW</span><span class="step-icon"><span class="material-symbols-rounded" aria-hidden="true">fact_check</span></span></div>
+                        <h3>Confirm the details</h3>
+                        <p>Accept the defaults or make a quick correction, then inspect the full Markdown preview before anything changes.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number"><span>03 / WRITE</span><span class="step-icon"><span class="material-symbols-rounded" aria-hidden="true">description</span></span></div>
+                        <h3>Write README.md</h3>
+                        <p>Approve the final prompt and Lightning-Readme creates a structured README that is ready for your finishing touches.</p>
+                    </article>
+                </div>
             </div>
-            <div class="glass p-6 rounded-xl space-y-3">
-                <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-                <h3 class="font-bold">Optimized</h3>
-                <p class="text-sm text-slate-400 leading-relaxed">No dependencies required. Just download and run.</p>
+        </section>
+
+        <section class="section shell" id="features">
+            <div class="features-intro"><p class="eyebrow">Less ceremony, more shipping</p><h2>The useful parts are built in.</h2></div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span></span>
+                    <h3>Smart project defaults</h3>
+                    <p>Project name, author, license, and language badges are inferred wherever possible, so the prompts feel helpful—not repetitive.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon"><span class="material-symbols-rounded" aria-hidden="true">preview</span></span>
+                    <h3>Review before writing</h3>
+                    <p>See the generated Markdown and explicitly approve the file write.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon"><span class="material-symbols-rounded" aria-hidden="true">devices</span></span>
+                    <h3>Works where you work</h3>
+                    <p>The installer detects Linux, macOS, and Windows shell environments.</p>
+                </article>
             </div>
-            <div class="glass p-6 rounded-xl space-y-3">
-                <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-1.343 3-3s-1.343-3-3-3m0 6c-1.657 0-3-1.343-3-3s1.343-3 3-3" /></svg>
+        </section>
+
+        <section class="section shell" id="install">
+            <div class="install-card">
+                <div class="install-layout">
+                    <div class="install-copy">
+                        <p class="eyebrow">Ready when you are</p>
+                        <h2>One command. Then create.</h2>
+                        <p>Run the installer, move into any project, and launch <code>readme-gen</code>.</p>
+                    </div>
+                    <div>
+                        <div class="command-label"><span>Install with curl</span><span>sh</span></div>
+                        <div class="command-box">
+                            <code id="install-command">curl -fsSL https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh | sh</code>
+                            <button class="copy-button" id="copy-button" type="button" aria-describedby="copy-status">
+                                <span class="material-symbols-rounded" aria-hidden="true">content_copy</span><span class="copy-label">Copy</span>
+                            </button>
+                        </div>
+                        <div class="install-meta">
+                            <span><span class="material-symbols-rounded" aria-hidden="true">devices</span> macOS · Linux · Windows shell</span>
+                            <a href="https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh">Review install script <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span></a>
+                        </div>
+                        <span id="copy-status" role="status" aria-live="polite" class="visually-hidden"></span>
+                    </div>
                 </div>
-                <h3 class="font-bold">Multi-Arch</h3>
-                <p class="text-sm text-slate-400 leading-relaxed">CI/CD builds for all major operating systems.</p>
             </div>
         </section>
     </main>
 
-    <footer class="mt-20 flex flex-col items-center gap-4">
-        <a href="https://github.com/Papaya-Voldemort/Lightning-Readme" class="flex items-center gap-2 text-slate-500 hover:text-white transition-colors group">
-            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span class="font-medium">GitHub Repository</span>
-        </a>
-        <div class="text-slate-600 text-xs uppercase tracking-widest font-bold">Generated with Love for Developers</div>
+    <footer class="site-footer">
+        <div class="footer-inner shell">
+            <div class="footer-brand">
+                <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-rounded">bolt</span></span>Lightning-Readme</a>
+                <p class="footer-note">A fast Markdown layout generator by Eli Nelson. Clear project docs start here.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="#workflow">How it works <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span></a>
+                <a href="#features">Features <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span></a>
+                <a href="#install">Install <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span></a>
+            </nav>
+        </div>
+        <div class="footer-bottom shell">
+            <span>Built for the part of shipping that people actually read.</span>
+            <a class="repo-link" href="https://github.com/Papaya-Voldemort/Lightning-Readme"><span class="material-symbols-rounded" aria-hidden="true">code</span>GitHub repository<span class="material-symbols-rounded" aria-hidden="true">north_east</span></a>
+        </div>
     </footer>
 
     <script>
-        function copyCommand() {
-            const command = document.getElementById('install-command').innerText.trim();
-            const btn = document.getElementById('copy-btn');
-            
-            navigator.clipboard.writeText(command).then(() => {
-                const originalText = btn.innerText;
-                btn.innerText = 'Copied!';
-                btn.classList.add('bg-emerald-600', 'text-white');
-                
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.classList.remove('bg-emerald-600', 'text-white');
-                }, 2000);
-            });
+        const copyButton = document.getElementById("copy-button");
+        const copyLabel = copyButton.querySelector(".copy-label");
+        const copyIcon = copyButton.querySelector(".material-symbols-rounded");
+        const copyStatus = document.getElementById("copy-status");
+        const installCommand = document.getElementById("install-command").textContent.trim();
+
+        async function writeToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.select();
+            const copied = document.execCommand("copy");
+            textArea.remove();
+
+            if (!copied) {
+                throw new Error("Clipboard copy failed");
+            }
         }
+
+        copyButton.addEventListener("click", async () => {
+            copyButton.classList.remove("is-copied", "is-error");
+
+            try {
+                await writeToClipboard(installCommand);
+                copyButton.classList.add("is-copied");
+                copyLabel.textContent = "Copied";
+                copyIcon.textContent = "check";
+                copyStatus.textContent = "Install command copied to clipboard.";
+            } catch (error) {
+                copyButton.classList.add("is-error");
+                copyLabel.textContent = "Try again";
+                copyIcon.textContent = "error";
+                copyStatus.textContent = "Could not copy the install command.";
+            }
+
+            window.setTimeout(() => {
+                copyButton.classList.remove("is-copied", "is-error");
+                copyLabel.textContent = "Copy";
+                copyIcon.textContent = "content_copy";
+            }, 2200);
+        });
     </script>
 </body>
 </html>
