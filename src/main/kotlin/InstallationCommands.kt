@@ -39,7 +39,7 @@ internal fun printUsage() {
 internal fun updateInstallation() {
     val executable = executablePath()
     val asset = releaseAssetName()
-    val url = "https://github.com/$repository/releases/latest/download/$asset"
+    val url = releaseDownloadUrl(asset)
     val temporary = Files.createTempFile("$binaryName-update-", asset.substringAfterLast('.'))
 
     try {
@@ -52,6 +52,9 @@ internal fun updateInstallation() {
         temporary.deleteIfExists()
     }
 }
+
+internal fun releaseDownloadUrl(asset: String): String =
+    "https://github.com/$repository/releases/download/latest/$asset"
 
 internal fun uninstallInstallation() {
     val executable = executablePath()

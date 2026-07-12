@@ -18,7 +18,7 @@ A quick guide to get your local copy up and running.
 Install the CLI instantly with curl:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/Papaya-Voldemort/Lightning-Readme/master/install.sh | sh
+curl -fsSL https://readme.elinelson.dev/install.sh | sh
 ```
 
 Update an existing installation to the latest release:

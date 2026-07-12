@@ -28,7 +28,7 @@ if [ "$OS" = "windows" ]; then
     FILENAME="${FILENAME}.exe"
 fi
 
-DOWNLOAD_URL="https://github.com/${REPO}/releases/latest/download/${FILENAME}"
+DOWNLOAD_URL="https://github.com/${REPO}/releases/download/latest/${FILENAME}"
 
 printf "Detecting OS: ${GREEN}${OS}${NC}\n"
 printf "Downloading from: ${BLUE}${DOWNLOAD_URL}${NC}\n"
