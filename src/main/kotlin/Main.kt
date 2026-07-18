@@ -14,11 +14,32 @@ fun main(args: Array<String>) {
 }
 
 private fun generateReadme() {
+    val packageJson = readPackageJson()
+    val packageManager = detectPackageManager()
+
+    val projectCommands = if (
+        packageJson != null &&
+        packageManager != null
+    ) {
+        generateProjectCommands(
+            packageManager = packageManager,
+            scripts = packageJson.scripts
+        )
+    } else {
+        null
+    }
+
     val projectName = SmartInput.prompt("> Enter Project Name: ", getName())
     val description = SmartInput.prompt("> Enter Description: ", "A fast markdown layout generator.")
     val author      = SmartInput.prompt("> Enter Author Name: ", getAuthor())
     val license     = SmartInput.prompt("> Enter License: ", getLicense())
+    val event       = SmartInput.prompt("> Is this for any event?", "None")
     val languages = getLanguageCsv()
+    val eventMarkdown = if (event.trim().equals("None", ignoreCase = true) || event.isBlank()) {
+        ""
+    } else {
+        "* **Made for:** $event\n"
+    }
 
     println("\n--- Configuration Locked ---")
     println("Project:     $projectName")
@@ -26,6 +47,9 @@ private fun generateReadme() {
     println("Author:      $author")
     println("License:     $license")
     println("Languages:   $languages")
+    if (!event.trim().equals("None", ignoreCase = true) && event.isNotBlank()) {
+        println("Made for:    $event")
+    }
 
     val confirm = SmartInput.prompt("> Does that look right? (Y/n)", "Y")
     if (confirm.trim().lowercase() !in listOf("y", "yes", "")) {
@@ -34,6 +58,16 @@ private fun generateReadme() {
     }
 
     println("Writing your README now...")
+
+    val gettingStartedMarkdown = projectCommands
+        ?.toMarkdown()
+        ?: """
+        |### Installation
+        |
+        |```bash
+        |git clone ${getGitConfig("remote.origin.url")}
+        |```
+    """.trimMargin()
 
     val README_LAYOUT = """
     |# $projectName
@@ -44,18 +78,14 @@ private fun generateReadme() {
     |## Project Info
     |
     |* **Author:** $author
-    |* **License:** $license
+    |$eventMarkdown|* **License:** $license
     |* **Languages:** $languages
     |
     |## Getting Started
     |
     |A quick guide to get your local copy up and running.
     |
-    |### Installation
-    |
-    |```bash
-    |git clone ${getGitConfig("remote.origin.url")}
-    |```
+    |$gettingStartedMarkdown
     |
     |---
     |*Configuration locked and generated automatically.*
